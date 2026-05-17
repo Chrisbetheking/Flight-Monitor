@@ -1,0 +1,25 @@
+name = "sichuan-flight-monitor-api"
+main = "src/index.ts"
+compatibility_date = "2025-05-01"
+
+# Runs at minute 0 every 3 hours.
+# You can change to "0 */6 * * *" for every 6 hours.
+[triggers]
+crons = ["0 */3 * * *"]
+
+[vars]
+# Use "mock" first. Change to "amadeus" after setting Amadeus secrets.
+FLIGHT_PROVIDER = "mock"
+AMADEUS_ENV = "test"
+DEFAULT_CURRENCY = "CNY"
+# For easiest setup keep "*". You can replace it with your Pages URL later.
+ALLOWED_ORIGIN = "*"
+# Options: "ntfy", "none"
+NOTIFY_CHANNEL = "ntfy"
+
+# Replace database_id after running:
+# npx wrangler d1 create sichuan-flight-monitor
+[[d1_databases]]
+binding = "DB"
+database_name = "sichuan-flight-monitor"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"

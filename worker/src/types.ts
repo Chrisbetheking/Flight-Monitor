@@ -1,0 +1,70 @@
+export interface Env {
+  DB: D1Database;
+  ADMIN_TOKEN: string;
+  NTFY_TOPIC?: string;
+  FLIGHT_PROVIDER?: string;
+  AMADEUS_ENV?: string;
+  AMADEUS_CLIENT_ID?: string;
+  AMADEUS_CLIENT_SECRET?: string;
+  DEFAULT_CURRENCY?: string;
+  ALLOWED_ORIGIN?: string;
+  NOTIFY_CHANNEL?: string;
+}
+
+export interface WatchItem {
+  id: number;
+  name: string;
+  origin: string;
+  destination: string;
+  start_date: string;
+  end_date: string;
+  airline_code: string;
+  target_price: number;
+  currency: string;
+  adults: number;
+  enabled: number;
+  notes?: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface WatchInput {
+  name: string;
+  origin: string;
+  destination: string;
+  start_date: string;
+  end_date: string;
+  airline_code: string;
+  target_price: number;
+  currency: string;
+  adults: number;
+  enabled: number;
+  notes?: string | null;
+}
+
+export interface PriceOffer {
+  departureDate: string;
+  price: number;
+  currency: string;
+  airlineCode: string;
+  airlineName?: string;
+  flightNumber?: string;
+  bookingUrl?: string;
+  provider: string;
+  raw?: unknown;
+}
+
+export interface CollectResult {
+  watchId: number;
+  watchName: string;
+  status: 'success' | 'warning' | 'error';
+  message: string;
+  inserted: number;
+  alerted: number;
+}
+
+export interface ApiResponse<T> {
+  ok: boolean;
+  data?: T;
+  error?: string;
+}
