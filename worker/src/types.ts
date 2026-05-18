@@ -2,13 +2,23 @@ export interface Env {
   DB: D1Database;
   ADMIN_TOKEN: string;
   NTFY_TOPIC?: string;
+
   FLIGHT_PROVIDER?: string;
-  AMADEUS_ENV?: string;
-  AMADEUS_CLIENT_ID?: string;
-  AMADEUS_CLIENT_SECRET?: string;
   DEFAULT_CURRENCY?: string;
   ALLOWED_ORIGIN?: string;
   NOTIFY_CHANNEL?: string;
+
+  // Amadeus provider, kept as a fallback option.
+  AMADEUS_ENV?: string;
+  AMADEUS_CLIENT_ID?: string;
+  AMADEUS_CLIENT_SECRET?: string;
+
+  // SerpApi Google Flights provider.
+  SERPAPI_KEY?: string;
+  SERPAPI_ENDPOINT?: string;
+  SERPAPI_GL?: string;
+  SERPAPI_HL?: string;
+  SERPAPI_DEEP_SEARCH?: string;
 }
 
 export interface WatchItem {
@@ -63,7 +73,7 @@ export interface CollectResult {
   alerted: number;
 }
 
-export interface ApiResponse<T> {
+export interface ApiResponse<T = unknown> {
   ok: boolean;
   data?: T;
   error?: string;

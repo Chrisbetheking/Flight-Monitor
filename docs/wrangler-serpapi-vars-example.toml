@@ -1,0 +1,11 @@
+# Keep your existing name, main, compatibility_date, triggers, and D1 database_id.
+# Only update/add these [vars] values in worker/wrangler.toml or Cloudflare UI.
+
+[vars]
+FLIGHT_PROVIDER = "serpapi"
+DEFAULT_CURRENCY = "CNY"
+ALLOWED_ORIGIN = "https://flight-monitor-web-v2.pages.dev"
+NOTIFY_CHANNEL = "ntfy"
+SERPAPI_GL = "us"
+SERPAPI_HL = "en"
+SERPAPI_DEEP_SEARCH = "false"
